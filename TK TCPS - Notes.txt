@@ -1,0 +1,188 @@
+
+
+d00034=(DESCRIPTION = (ADDRESS = (PROTOCOL = TCP)(HOST = ecldbld00065.bwt3.com)(PORT = 17000)) (CONNECT_DATA = (SERVER = DEDICATED) (SERVICE_NAME = d00034.bwt3.com)))
+
+q00050=(DESCRIPTION = (ADDRESS = (PROTOCOL = TCP)(HOST = ecldblq00059c0.bwt3.com)(PORT = 16000)) (CONNECT_DATA = (SERVER = DEDICATED) (SERVICE_NAME = q00050.bwt3.com)))
+
+ENV	USER	PASSWORD
+Dev	TIBCO	TIBCO_19c_D034_woh
+QA	TIBCO	TIBCO_19c_Q050_woh
+Dev	TK_TIB	TK_TIB_19c_D034_eoh
+QA	TK_TIB	TK_TIB_19c_Q050_eoh
+
+
+Cert password - Oracle123
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+SELECT TNAME, TABTYPE FROM TAB
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+-------- Oracle JDBC Connection Testing ------
+Oracle JDBC Driver Registered!
+##-------------------------------------------------------------##
+Credentials being used : TK_TIB_|_TK_TIB_19c_D034_eoh
+##-------------------------------------------------------------##
+#### TCP Connection String : jdbc:oracle:thin:@(DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=ecldbld00065.bwt3.com)(PORT=17000))(CONNECT_DATA=(SERVER=DEDICATED)(SERVICE_NAME=d00034.bwt3.com))) ####
+Non Secure connection is Successful!
+##-------------------------------------------------------------##
+##-------------------------------------------------------------##
+Credentials being used : TK_TIB_|_TK_TIB_19c_D034_eoh
+##-------------------------------------------------------------##
+#### TCPS Connection String : jdbc:oracle:thin:@(DESCRIPTION=(ADDRESS=(PROTOCOL=tcps)(HOST=ecldbld00065.bwt3.com)(PORT=17001))(CONNECT_DATA=(SERVER=DEDICATED)(SERVICE_NAME=d00034.bwt3.com))) (SOURCE=(METHOD=file)(METHOD_DATA=(DIRECTORY=D:/Anil/WS/Java/SpinCo/OracleJDBCExample/Certs/Dev)))
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+SQLPlus Client
+
+	Download and Unzip (into same folder - D:\Softwares\sqlplus\instantclient_23_8) the below files or latest versions from - https://www.oracle.com/database/technologies/instant-client/winx64-64-downloads.html:
+		instantclient-basic-windows.x64-23.8.0.25.04.zip
+		instantclient-sqlplus-windows.x64-23.8.0.25.04.zip
+		instantclient-tools-windows.x64-23.8.0.25.04.zip
+
+Create file and add below conetent in the file - D:\Softwares\sqlplus\instantclient_23_8\network\admin\tnsnames.ora
+####################################
+q00050_ssl =     # added by NBCU script create_database_listener.sh
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCPS)(HOST = ecldblq00059c0.bwt3.com)(PORT = 17001))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SERVICE_NAME = q00050.bwt3.com)
+    )
+    (SECURITY =
+      (SSL_SERVER_DN_MATCH = yes)
+    )
+  )
+
+q00050 =     # added by NBCU script create_database_listener.sh
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = ecldblq00059c0.bwt3.com)(PORT = 16000))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SERVICE_NAME = q00050.bwt3.com)
+    )
+  )
+####################################
+
+This is optinal and only used to provide Wallet details - Create file and add below conetent in the file - D:\Softwares\sqlplus\instantclient_23_8\network\admin\sqlnet.ora
+####################################
+SQLNET.AUTHENTICATION_SERVICES = (TNSNAMES,EZCONNECT,BEQ,TCPS)
+
+ 
+#Specify the wallet location with wallet_location parameter
+wallet_location =
+  (SOURCE=
+   (METHOD=File)
+   (METHOD_DATA=
+    (DIRECTORY=D:\Anil\WS\Java\SpinCo\OracleJDBCExample\Certs\QA)
+   )
+  )
+ 
+#Set the below parameter to FALSE, for users to be authenticated by Database with SSL certificates,
+SSL_CLIENT_AUTHENTICATION=FALSE
+ 
+#This parameter is recommended to force the use of TLS only
+SSL_VERSION=1.2
+####################################
+
+Copies of the above files are backed-up at - D:\Anil\WS\Java\SpinCo\OracleJDBCExample\resources\network.zip
+
+Open Command promt and go to D:\Softwares\sqlplus\instantclient_23_8
+
+Ping Test Command : 
+	tnsping q00050_ssl (This command is not avaiable on this client)
+	tnsping.exe q00050_ssl (This command is not avaiable on this client)
+
+Command to Open SQLPlus : 
+	sqlplus.exe	(This command will ask for login username and creds -- do not use it)
+	sqlplus.exe /nolog
+
+Once SQL Prompt is open use below commands to test connection/connect to the DB
+	connect ashtest/ashtest123!@q00050_ssl
+	connect ashtest/ashtest123!@q00050
+
+
+D:\Softwares\sqlplus\instantclient_23_8>tnsping q00050_ssl
+D:\Softwares\sqlplus\instantclient_23_8>sqlplus.exe /nolog
+
+SQL> connect ashtest/ashtest123!@q00050_ssl
+SQL> connect ashtest/ashtest123!@q00050
+SQL> SELECT * FROM TAB;
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+https://www.oracle.com/database/technologies/appdev/jdbc-downloads.html
+
+https://download.oracle.com/otn-pub/otn_software/jdbc/1920/ojdbc8-full.tar.gz - This is what we are using in Prod
+
+https://download.oracle.com/otn-pub/otn_software/jdbc/1927/ojdbc8-full.tar.gz - This is the latest one for 19c
+
+https://download.oracle.com/otn-pub/otn_software/jdbc/238/ojdbc8-full.tar.gz - This is lhe latest version (do not use)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+VM Argument - Not required, all these are taken care in Java code. These are helpful for debugging and triaging and for runtime if not take care in Java code.
+
+-Doracle.net.ssl_server_dn_match=true -Doracle.net.wallet_location="(SOURCE=(METHOD=file)(METHOD_DATA=(DIRECTORY=C:/Anil/Code/Java1/NBCU_POCs/OracleJDBCExample/V1/Certs)))" -Doracle.jdbc.Trace=true -Djava.util.logging.config.file="C:/Users/206503518/Desktop/logsodjbc7Config.properties"
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+q00050_ssl =     
+ (DESCRIPTION =
+   (ADDRESS = (PROTOCOL = TCPS)(HOST = ecldblq00059c0.bwt3.com)(PORT = 17001))
+   (CONNECT_DATA =
+     (SERVER = DEDICATED)
+     (SERVICE_NAME = q00050.bwt3.com)
+   )
+ 
+host=ushdblq00059.tfayd.com
+
+port.tcp=16001
+
+port.tcps=16011
+
+username=TK_TIB
+
+password=TK_TIB_q093_19c_uvw
+
+serviceName=q093.tfayd.com
+
+ssl_server_cert_dn=Q093_STAND
+
+wallet.location=(SOURCE=(METHOD=file)(METHOD_DATA=(DIRECTORY=C:/Pravin/TK_VendorIssues/TK TCPS Connection Testing/clientQA)))
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+q00050.bwt3.com
+
+Q00050_CLUSTER
+Q00050_STAND
+
+
+Q00053_STAND
+Q00053_CLUSTER
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+can we try the connect string which they gave 
+ 
+jdbc:oracle:thin:@(DESCRIPTION=(ADDRESS=(PROTOCOL=tcps)(HOST=mydbhost)(PORT=2484))(CONNECT_DATA=(SERVICE_NAME=mydb))(SECURITY=(SSL_SERVER_CERT_DN="CN=MyDBServer,OU=DB,O=Org,C=US")))
+ 
+with (SSL_SERVER_CERT_DN="CN=Enterprise Issuing TLS,O=Spark Media Holdings LLC,C=US")))
+
+second option: (SSL_SERVER_CERT_DN="CN=BWT3.COM,O=Spark Media Holdings LLC,C=US")))
+ 
+third option : second option: (SSL_SERVER_CERT_DN="CN=ecldblq00059c0.BWT3.COM,O=Spark Media Holdings LLC,C=US")))
+
+one final test :"CN=ecldblq00059c0-CA,O=q00050,C=US"
+ 
+with this one
+ 
+ 
+
+
+
+jdbc:oracle:thin:@(DESCRIPTION=(ADDRESS=(PROTOCOL=tcps)(HOST=ecldblq00059c0.bwt3.com)(PORT=17001))(CONNECT_DATA=(SERVICE_NAME=q00050.bwt3.com))(SECURITY=(SSL_SERVER_CERT_DN="CN=BWT3.COM,O=Spark Media Holdings LLC,C=US")))
+
+jdbc:oracle:thin:@(DESCRIPTION=(ADDRESS=(PROTOCOL=tcps)(HOST=ecldblq00059c0.bwt3.com)(PORT=17001))(CONNECT_DATA=(SERVICE_NAME=q00050.bwt3.com))(SECURITY=(SSL_SERVER_CERT_DN="CN=Enterprise Issuing TLS,O=Spark Media Holdings LLC,C=US")))
+
+jdbc:oracle:thin:@(DESCRIPTION=(ADDRESS=(PROTOCOL=tcps)(HOST=ecldblq00059c0.bwt3.com)(PORT=17001))(CONNECT_DATA=(SERVICE_NAME=q00050.bwt3.com))(SECURITY=(SSL_SERVER_CERT_DN="CN=ecldblq00059c0.BWT3.COM,O=Spark Media Holdings LLC,C=US")))
+
+jdbc:oracle:thin:@(DESCRIPTION=(ADDRESS=(PROTOCOL=tcps)(HOST=ecldblq00059c0.bwt3.com)(PORT=17001))(CONNECT_DATA=(SERVICE_NAME=q00050.bwt3.com))(SECURITY=(SSL_SERVER_CERT_DN="CN=ecldblq00059c0-CA,O=q00050,C=US")))
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

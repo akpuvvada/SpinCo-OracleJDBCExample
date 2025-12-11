@@ -1,0 +1,233 @@
+
+Microsoft Windows [Version 10.0.20348.3091]
+(c) Microsoft Corporation. All rights reserved.
+
+D:\Softwares\sqlplus\instantclient_23_8>tnsping q00050_ssl
+'tnsping' is not recognized as an internal or external command,
+operable program or batch file.
+
+D:\Softwares\sqlplus\instantclient_23_8>./tnsping q00050_ssl
+'.' is not recognized as an internal or external command,
+operable program or batch file.
+
+D:\Softwares\sqlplus\instantclient_23_8>dir
+ Volume in drive D is ECLAPWD00122_D$
+ Volume Serial Number is CE4D-5A08
+
+ Directory of D:\Softwares\sqlplus\instantclient_23_8
+
+07/01/2025  04:33 PM    <DIR>          .
+07/01/2025  04:31 PM    <DIR>          ..
+04/27/2025  11:42 AM            43,008 adrci.exe
+04/27/2025  11:42 AM            41,936 adrci.sym
+05/23/2023  12:09 PM             6,643 BASIC_LICENSE
+04/27/2025  11:42 AM               536 BASIC_README
+04/27/2025  11:42 AM           622,592 exp.exe
+04/27/2025  11:42 AM           408,208 exp.sym
+04/27/2025  11:42 AM           242,688 expdp.exe
+04/27/2025  11:42 AM           136,376 expdp.sym
+03/01/2025  11:11 AM         4,723,200 extks.dll
+06/12/2024  06:45 PM         1,426,944 fips.dll
+04/27/2025  11:42 AM            74,240 genezi.exe
+04/27/2025  11:42 AM            74,904 genezi.sym
+07/20/2020  01:14 PM               342 glogin.sql
+04/27/2025  11:42 AM           334,848 imp.exe
+04/27/2025  11:42 AM           134,208 imp.sym
+04/27/2025  11:42 AM           256,512 impdp.exe
+04/27/2025  11:42 AM           141,976 impdp.sym
+03/01/2025  11:11 AM         4,760,576 legacy.dll
+04/27/2025  11:42 AM    <DIR>          network
+04/27/2025  11:34 AM         1,224,704 oci.dll
+04/27/2025  11:34 AM           851,224 oci.sym
+04/14/2025  04:18 PM           192,512 ocijdbc23.dll
+04/14/2025  04:18 PM            77,136 ocijdbc23.sym
+04/27/2025  11:15 AM           685,568 ociw32.dll
+04/27/2025  11:15 AM           133,728 ociw32.sym
+04/14/2025  07:35 AM         7,367,467 ojdbc11.jar
+04/14/2025  07:36 AM         7,368,928 ojdbc17.jar
+04/14/2025  07:34 AM         7,251,331 ojdbc8.jar
+04/27/2025  08:25 AM            56,320 oranfsodm.dll
+04/27/2025  08:25 AM            49,416 oranfsodm.sym
+04/15/2025  10:40 AM         6,103,552 orannz.dll
+04/15/2025  10:40 AM         4,220,320 orannz.sym
+04/27/2025  10:51 AM         1,108,480 oraocci23.dll
+04/27/2025  11:42 AM         1,196,232 oraocci23.sym
+04/27/2025  11:09 AM         1,079,808 oraocci23d.dll
+04/27/2025  11:42 AM         1,021,728 oraocci23d.sym
+04/27/2025  11:41 AM       303,923,200 oraociei.dll
+04/27/2025  11:41 AM        22,828,368 oraociei.sym
+04/27/2025  08:25 AM            56,320 oraopcodm.dll
+04/27/2025  08:25 AM            47,440 oraopcodm.sym
+04/27/2025  11:31 AM           241,664 orasql.dll
+04/27/2025  11:31 AM            64,904 orasql.sym
+04/14/2025  01:49 PM        23,732,224 Orasqlplusic.dll
+03/01/2025  11:11 AM         4,808,704 pkcs11.dll
+04/27/2025  11:42 AM         2,279,936 sqlldr.exe
+04/27/2025  11:42 AM           332,096 sqlldr.sym
+04/14/2025  02:01 PM         1,478,144 sqlplus.exe
+04/27/2025  11:43 AM           276,464 sqlplus.sym
+05/23/2023  12:09 PM             6,643 SQLPLUS_LICENSE
+04/27/2025  11:43 AM               542 SQLPLUS_README
+05/23/2023  12:09 PM             6,643 TOOLS_LICENSE
+04/27/2025  11:43 AM               536 TOOLS_README
+04/14/2025  07:37 AM         1,501,858 ucp.jar
+04/14/2025  07:44 AM         1,545,200 ucp11.jar
+04/14/2025  07:45 AM         1,545,419 ucp17.jar
+04/27/2025  11:42 AM            43,008 uidrvci.exe
+04/27/2025  11:42 AM            41,936 uidrvci.sym
+04/27/2025  11:42 AM            41,984 wrc.exe
+04/27/2025  11:42 AM            40,304 wrc.sym
+04/24/2025  01:46 AM            32,669 xstreams.jar
+              59 File(s)    418,294,397 bytes
+               3 Dir(s)  281,808,891,904 bytes free
+
+D:\Softwares\sqlplus\instantclient_23_8>sqlplus.exe
+
+SQL*Plus: Release 23.0.0.0.0 - Production on Tue Jul 1 16:57:41 2025
+Version 23.8.0.25.04
+
+Copyright (c) 1982, 2025, Oracle.  All rights reserved.
+
+Enter user-name: Enter password:
+ERROR:
+ORA-12560: Database communication protocol error.
+Help: https://docs.oracle.com/error-help/db/ora-12560/
+
+
+Enter user-name:
+ERROR:
+ORA-12560: Database communication protocol error.
+Help: https://docs.oracle.com/error-help/db/ora-12560/
+
+
+Enter user-name:
+ERROR:
+ORA-12560: Database communication protocol error.
+Help: https://docs.oracle.com/error-help/db/ora-12560/
+
+
+SP2-0157: unable to CONNECT to ORACLE after 3 attempts, exiting SQL*Plus
+Help: https://docs.oracle.com/error-help/db/sp2-0157/
+
+D:\Softwares\sqlplus\instantclient_23_8>sqlplus.exe /nolog
+
+SQL*Plus: Release 23.0.0.0.0 - Production on Tue Jul 1 16:58:27 2025
+Version 23.8.0.25.04
+
+Copyright (c) 1982, 2025, Oracle.  All rights reserved.
+
+SQL> connect ashtest/ashtest123!@q00050_ssl
+Connected.
+SQL> SELECT * FROM TAB;
+
+TNAME
+--------------------------------------------------------------------------------
+TABTYPE        CLUSTERID
+------------- ----------
+TEST
+TABLE
+
+
+SQL> exit
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.26.0.0.0
+
+D:\Softwares\sqlplus\instantclient_23_8>sqlplus.exe /nolog
+
+SQL*Plus: Release 23.0.0.0.0 - Production on Tue Jul 1 17:00:17 2025
+Version 23.8.0.25.04
+
+Copyright (c) 1982, 2025, Oracle.  All rights reserved.
+
+SQL> connect ashtest/ashtest123!@q00050_ssl
+ERROR:
+ORA-12541: Cannot connect. No listener at host 10.17.11.156 port 17000.
+Help: https://docs.oracle.com/error-help/db/ora-12541/
+
+
+SQL> exit
+
+D:\Softwares\sqlplus\instantclient_23_8>sqlplus.exe /nolog
+
+SQL*Plus: Release 23.0.0.0.0 - Production on Tue Jul 1 17:01:39 2025
+Version 23.8.0.25.04
+
+Copyright (c) 1982, 2025, Oracle.  All rights reserved.
+
+SQL> connect ashtest/ashtest123!@q00050
+Connected.
+SQL> SELECT * FROM TAB;
+
+TNAME
+--------------------------------------------------------------------------------
+TABTYPE        CLUSTERID
+------------- ----------
+TEST
+TABLE
+
+
+SQL> exit
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.26.0.0.0
+
+D:\Softwares\sqlplus\instantclient_23_8>sqlplus.exe /nolog
+
+SQL*Plus: Release 23.0.0.0.0 - Production on Tue Jul 1 17:02:42 2025
+Version 23.8.0.25.04
+
+Copyright (c) 1982, 2025, Oracle.  All rights reserved.
+
+SQL> connect ashtest/ashtest123!@q00050
+Connected.
+SQL> exit
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.26.0.0.0
+
+D:\Softwares\sqlplus\instantclient_23_8>sqlplus.exe /nolog
+
+SQL*Plus: Release 23.0.0.0.0 - Production on Tue Jul 1 17:02:50 2025
+Version 23.8.0.25.04
+
+Copyright (c) 1982, 2025, Oracle.  All rights reserved.
+
+SQL> connect ashtest/ashtest123!@q00050_ssl
+Connected.
+SQL> exit
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.26.0.0.0
+
+D:\Softwares\sqlplus\instantclient_23_8>sqlplus.exe /nolog
+
+SQL*Plus: Release 23.0.0.0.0 - Production on Tue Jul 1 17:05:14 2025
+Version 23.8.0.25.04
+
+Copyright (c) 1982, 2025, Oracle.  All rights reserved.
+
+SQL> connect ashtest/ashtest123!@q00050_ssl
+ERROR:
+ORA-28860: Fatal SSL error
+Help: https://docs.oracle.com/error-help/db/ora-28860/
+
+
+SQL> connect ashtest/ashtest123!@q00050
+Connected.
+SQL> exit
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.26.0.0.0
+
+D:\Softwares\sqlplus\instantclient_23_8>sqlplus.exe /nolog
+
+SQL*Plus: Release 23.0.0.0.0 - Production on Tue Jul 1 17:07:59 2025
+Version 23.8.0.25.04
+
+Copyright (c) 1982, 2025, Oracle.  All rights reserved.
+
+SQL> connect ashtest/ashtest123!@q00050_ssl
+ERROR:
+ORA-28860: Fatal SSL error
+Help: https://docs.oracle.com/error-help/db/ora-28860/
+
+
+SQL> connect ashtest/ashtest123!@q00050_ssl
+Connected.
+SQL>
